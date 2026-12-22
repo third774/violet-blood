@@ -1,4 +1,4 @@
-# Violet Blood
+# ![Violet Blood — lettering dripping with violet blood](assets/violet-blood.webp)
 
 Write a small native [VioletOS](https://github.com/Immortal-Protocols/VioletOS) app in [Blood](https://blood-lang.org/). One shared C adapter handles the screen, event loop, clock and private files. Your app is a Blood function. No per-app C, compiler patches, or custom OS image.
 
