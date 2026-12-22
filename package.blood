@@ -1,0 +1,6 @@
+Package {
+    name: "app"
+    version: "0.1.0"
+    ffi: Ffi { symbols: ["vb_step", "vb_rect", "vb_disc", "vb_load", "vb_save", "vb_millis", "vb_quit"] }
+    entry: "app.main"
+}

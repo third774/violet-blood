@@ -1,0 +1,39 @@
+namespace app
+
+test "tap target" {
+    assert hit(360, 800)
+    assert !hit(600, 800)
+    assert !hit(0, 0)
+}
+
+fn hit(x: i32, y: i32) -> bool {
+    let dx = x - 360
+    let dy = y - 800
+    dx*dx + dy*dy < 240*240
+}
+
+pub fn update(state: i32, kind: i32, x: i32, y: i32) -> i32 needs { Violet } {
+    if kind == -1 { return Violet.load(0, 0) }
+    if kind == 1 {
+        if y >= 1310 && y < 1430 && x >= 270 && x < 450 { Violet.quit() }
+        if hit(x,y) {
+            let next = if state == 0 { 1 } else { 0 }
+            if Violet.save(0, next) != 0 { return 2 }
+            return next
+        }
+    }
+    if kind != 0 { return state }
+    let tick = (Violet.millis() / 12) % 160
+    let wave = if tick > 80 { 160 - tick } else { tick }
+    let sun = if state == 0 { 0xffce85 } else if state == 1 { 0x66e3cd } else { 0xff3355 }
+    Violet.rect(0,0,720,1600,0x110f22)
+    Violet.disc(360,800,220 + wave,0x302048)
+    Violet.disc(360,800,215 + wave,0x110f22)
+    Violet.disc(360,800,202,0x54337a)
+    Violet.disc(360,800,178,0x9254bc)
+    Violet.disc(360,800,146,0xe27198)
+    Violet.disc(360,800,108 + wave / 3,sun)
+    Violet.disc(360,1370,55,0x302048)
+    Violet.rect(340,1350,40,40,sun)
+    state
+}

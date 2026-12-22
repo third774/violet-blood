@@ -1,0 +1,19 @@
+namespace app
+
+pub extern service Violet {
+    fn rect(x: i32, y: i32, width: i32, height: i32, rgb: i32) = "vb_rect";
+    fn disc(x: i32, y: i32, radius: i32, rgb: i32) = "vb_disc";
+    fn load(slot: i32, fallback: i32) -> i32 = "vb_load";
+    fn save(slot: i32, value: i32) -> i32 = "vb_save";
+    fn millis() -> i32 = "vb_millis";
+    fn quit() = "vb_quit";
+}
+
+@export("vb_step")
+pub fn step(state: i32, kind: i32, x: i32, y: i32) -> i32 {
+    provide { Violet } {
+        update(state, kind, x, y)
+    }
+}
+
+pub fn main() -> u8 { 0 }

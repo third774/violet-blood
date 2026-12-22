@@ -1,0 +1,5 @@
+.tools/
+out/
+.blood/
+.DS_Store
+__pycache__/
